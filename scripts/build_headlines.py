@@ -47,7 +47,7 @@ TAGS = re.compile(r'<[^>]+>')
 WS = re.compile(r'\s+')
 JUNK = [re.compile(p, re.I) for p in (
     r'The post .{0,300}? appeared first on .{0,120}?\.?$', r'\s*(Continue reading|Read more|Read the full story|Keep reading)\b.*$',
-    r'\[(…|\.\.\.|&#8230;)\]\s*$', r'This article originally appeared on .*$', r'\s*Image( credit)?:.*$')]
+    r'\[(…|\.\.\.|&#8230;)\]\s*$', r'\s+more\s*(…|\.\.\.)\s*$', r'This article originally appeared on .*$', r'\s*Image( credit)?:.*$')]
 
 
 def clean_text(s):

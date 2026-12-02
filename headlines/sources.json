@@ -37,7 +37,7 @@
     { "id": "wornandwound", "name": "Worn & Wound", "topic": "watches", "home": "https://wornandwound.com", "feeds": ["https://wornandwound.com/feed/"] },
     { "id": "timeandtide", "name": "Time+Tide", "topic": "watches", "home": "https://timeandtidewatches.com", "feeds": ["https://timeandtidewatches.com/feed/"] },
     { "id": "ablogtowatch", "name": "aBlogtoWatch", "topic": "watches", "home": "https://www.ablogtowatch.com", "feeds": ["https://www.ablogtowatch.com/feed/"] },
-    { "id": "watchtime", "name": "WatchTime", "topic": "watches", "home": "https://www.watchtime.com", "feeds": ["https://www.watchtime.com/feed/"] },
+    { "id": "quillandpad", "name": "Quill & Pad", "topic": "watches", "home": "https://quillandpad.com", "feeds": ["https://quillandpad.com/feed/"] },
 
     { "id": "verge", "name": "The Verge", "topic": "tech", "home": "https://www.theverge.com", "feeds": ["https://www.theverge.com/rss/index.xml"] },
     { "id": "ars", "name": "Ars Technica", "topic": "tech", "home": "https://arstechnica.com", "feeds": ["https://feeds.arstechnica.com/arstechnica/index"] },
@@ -54,7 +54,7 @@
     { "id": "caranddriver", "name": "Car and Driver", "topic": "cars", "home": "https://www.caranddriver.com", "feeds": ["https://www.caranddriver.com/rss/all.xml/"] },
     { "id": "roadandtrack", "name": "Road & Track", "topic": "cars", "home": "https://www.roadandtrack.com", "feeds": ["https://www.roadandtrack.com/rss/all.xml/"] },
     { "id": "thedrive", "name": "The Drive", "topic": "cars", "home": "https://www.thedrive.com", "feeds": ["https://www.thedrive.com/feed", "https://www.thedrive.com/feeds/all"] },
-    { "id": "autoblog", "name": "Autoblog", "topic": "cars", "home": "https://www.autoblog.com", "feeds": ["https://www.autoblog.com/rss.xml", "https://www.autoblog.com/feed"] },
+    { "id": "autocar", "name": "Autocar", "topic": "cars", "home": "https://www.autocar.co.uk", "feeds": ["https://www.autocar.co.uk/rss", "https://www.autocar.co.uk/car-news/rss"] },
     { "id": "electrek", "name": "Electrek", "topic": "cars", "home": "https://electrek.co", "feeds": ["https://electrek.co/feed/"] },
     { "id": "hagerty", "name": "Hagerty", "topic": "cars", "home": "https://www.hagerty.com/media/", "feeds": ["https://www.hagerty.com/media/feed/"] },
 
