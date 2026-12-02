@@ -208,6 +208,10 @@ a { color: inherit; }
 .cap-open { display: inline-block; margin-left: 8px; opacity: 0; transition: opacity .3s; }
 body.awake .cap-open { opacity: .7; }
 #caption.minimal .cap-meta, #caption.minimal .cap-credit { display: none; }
+/* A slide that shows its own words (an edition's magazine page): the caption is just a small button for the details */
+#caption.pill { max-width: none; }
+#caption.pill .cap-src { display: inline-flex; flex-wrap: nowrap; padding: 9px 14px 9px 12px; border-radius: 999px; background: rgba(14, 15, 19, .45); border: 1px solid rgba(255,255,255,.13); backdrop-filter: blur(14px) saturate(130%); -webkit-backdrop-filter: blur(14px) saturate(130%); color: var(--text); letter-spacing: .12em; text-shadow: none; cursor: pointer; }
+#caption.pill .cap-open { opacity: .75; margin-left: 0; }
 #caption.minimal .cap-title { font-size: clamp(16px, 1.4vw, 24px); }
 
 /* Flight strip — slim, translucent, always secondary to the art */

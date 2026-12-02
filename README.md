@@ -130,6 +130,16 @@ Settings → **X posts**: paste X profile links, post links or @names (several a
 - Only public accounts can be shown, and a post that's been deleted is skipped.
 - The X script loads only when there's something to show. Pages that block outside content (like a page opened inside claude.ai) can't show X embeds.
 
+## Headlines
+
+A second app in the same site, at **/headlines/** (https://osodoso1.github.io/gallery-approach/headlines/): a revolving magazine of the latest stories. Each story is a full-screen page with its photo, a big headline, the publication and how long ago it was published. It uses the gallery's clock, weather, transitions and controls.
+
+- **Topics** (each is a genre in the Genres menu; untick any): Men's style (GQ, Esquire, Hypebeast, Highsnobiety, Permanent Style, Put This On, Heddels, Die, Workwear!, Dappered, Gear Patrol, Man of Many), Women's fashion (Vogue, Harper's Bazaar, ELLE, Who What Wear, Fashionista, WWD, Hypebae, Refinery29), Watches & accessories (Hodinkee, Fratello, Monochrome, Worn & Wound, Time+Tide, aBlogtoWatch, WatchTime), Tech (The Verge, Ars Technica, TechCrunch, Wired, Engadget, 9to5Mac, MIT Technology Review), Hacker News (the current front page), Cars (Jalopnik, Motor1, Car and Driver, Road & Track, The Drive, Autoblog, Electrek, Hagerty), Science (Quanta, Science News, New Scientist, Phys.org, NASA, Scientific American, Space.com).
+- **Shuffle** is on: one topic at a time, a few stories each, newest unseen stories first. A new page every 15 seconds by default (10 seconds to 5 minutes in the ⏱ menu).
+- Tap **Read the story** for the details and a link to the original. Stories without a photo get a type-only page in the topic's colour (Settings → Headlines can leave them out, and sets how far back to go: 1 day, 3 days or a week).
+- **How it's fed:** browsers can't read most RSS feeds directly, so the publish workflow gathers them every half hour (`scripts/build_headlines.py`, standard-library Python) into `headlines/data/feed.json`, which the app reads. A feed that fails keeps its stories from the last run. Add or remove a publication in `headlines/sources.json`.
+- GitHub pauses scheduled workflows in a repository with no activity for 60 days. If the stories stop updating, run the workflow once from the Actions tab (or push anything) to wake it up.
+
 ## Flights
 
 - Positions: free community ADS-B feeds (adsb.lol, airplanes.live, adsb.fi), checked every 10 s, with automatic failover.
@@ -194,6 +204,9 @@ worker/                     free Cloudflare Worker for the website version (prox
 .github/workflows/pages.yml publishes the website to GitHub Pages
 scripts/pi-setup.sh         Raspberry Pi kiosk setup
 photos/                     your photos (when using the server)
+headlines/                  the Headlines app: js/hl.js (magazine pages), sources.json (the feeds), theme.css
+scripts/build_headlines.py  gathers the feeds into headlines/data/feed.json (runs in the publish workflow)
+scripts/build_headlines_page.py  builds headlines/index.html from index.html
 ```
 
 Personal, non-commercial project. Fonts: Fraunces, Inter, JetBrains Mono (SIL OFL).

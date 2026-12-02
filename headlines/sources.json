@@ -1,0 +1,69 @@
+{
+  "note": "The Headlines feeds. scripts/build_headlines.py reads this list every half hour; each source tries its feed URLs in order. Add a publication by adding a line.",
+  "topics": [
+    { "id": "men", "name": "Men's style", "sub": "GQ, Esquire, Hypebeast, Highsnobiety and the smaller labels people are talking about", "color": "#d9b26f" },
+    { "id": "women", "name": "Women's fashion", "sub": "Vogue, Harper's Bazaar, ELLE, WWD and more", "color": "#e98fb4" },
+    { "id": "watches", "name": "Watches & accessories", "sub": "New releases and vintage finds", "color": "#9cc8dc" },
+    { "id": "tech", "name": "Tech", "sub": "The Verge, Ars Technica, Wired, TechCrunch and more", "color": "#7ea8ff" },
+    { "id": "hn", "name": "Hacker News", "sub": "What's on the front page right now", "color": "#ff7a2f" },
+    { "id": "cars", "name": "Cars", "sub": "New cars, EVs, racing and classics", "color": "#e8604f" },
+    { "id": "science", "name": "Science", "sub": "Space, physics, biology and discoveries", "color": "#7fd6ab" }
+  ],
+  "sources": [
+    { "id": "gq", "name": "GQ", "topic": "men", "home": "https://www.gq.com", "feeds": ["https://www.gq.com/feed/style/rss", "https://www.gq.com/feed/rss"] },
+    { "id": "esquire", "name": "Esquire", "topic": "men", "home": "https://www.esquire.com/style/", "feeds": ["https://www.esquire.com/rss/style.xml/", "https://www.esquire.com/rss/all.xml/"] },
+    { "id": "hypebeast", "name": "Hypebeast", "topic": "men", "home": "https://hypebeast.com/fashion", "feeds": ["https://hypebeast.com/fashion/feed", "https://hypebeast.com/feed"] },
+    { "id": "highsnobiety", "name": "Highsnobiety", "topic": "men", "home": "https://www.highsnobiety.com", "feeds": ["https://www.highsnobiety.com/feed/"] },
+    { "id": "permanentstyle", "name": "Permanent Style", "topic": "men", "home": "https://www.permanentstyle.com", "feeds": ["https://www.permanentstyle.com/feed"] },
+    { "id": "putthison", "name": "Put This On", "topic": "men", "home": "https://putthison.com", "feeds": ["https://putthison.com/feed/"] },
+    { "id": "heddels", "name": "Heddels", "topic": "men", "home": "https://www.heddels.com", "feeds": ["https://www.heddels.com/feed/"] },
+    { "id": "dieworkwear", "name": "Die, Workwear!", "topic": "men", "home": "https://dieworkwear.com", "feeds": ["https://dieworkwear.com/feed/"] },
+    { "id": "dappered", "name": "Dappered", "topic": "men", "home": "https://dappered.com", "feeds": ["https://dappered.com/feed/"] },
+    { "id": "gearpatrol", "name": "Gear Patrol", "topic": "men", "home": "https://www.gearpatrol.com", "feeds": ["https://www.gearpatrol.com/feed/"] },
+    { "id": "manofmany", "name": "Man of Many", "topic": "men", "home": "https://manofmany.com", "feeds": ["https://manofmany.com/feed"] },
+
+    { "id": "vogue", "name": "Vogue", "topic": "women", "home": "https://www.vogue.com/fashion", "feeds": ["https://www.vogue.com/feed/fashion/rss", "https://www.vogue.com/feed/rss"] },
+    { "id": "bazaar", "name": "Harper's Bazaar", "topic": "women", "home": "https://www.harpersbazaar.com/fashion/", "feeds": ["https://www.harpersbazaar.com/rss/fashion.xml/", "https://www.harpersbazaar.com/rss/all.xml/"] },
+    { "id": "elle", "name": "ELLE", "topic": "women", "home": "https://www.elle.com/fashion/", "feeds": ["https://www.elle.com/rss/fashion.xml/", "https://www.elle.com/rss/all.xml/"] },
+    { "id": "whowhatwear", "name": "Who What Wear", "topic": "women", "home": "https://www.whowhatwear.com", "feeds": ["https://www.whowhatwear.com/rss"] },
+    { "id": "fashionista", "name": "Fashionista", "topic": "women", "home": "https://fashionista.com", "feeds": ["https://fashionista.com/.rss/full/"] },
+    { "id": "wwd", "name": "WWD", "topic": "women", "home": "https://wwd.com/fashion-news/", "feeds": ["https://wwd.com/fashion-news/feed/", "https://wwd.com/feed/"] },
+    { "id": "hypebae", "name": "Hypebae", "topic": "women", "home": "https://hypebae.com", "feeds": ["https://hypebae.com/fashion/feed", "https://hypebae.com/feed"] },
+    { "id": "refinery29", "name": "Refinery29", "topic": "women", "home": "https://www.refinery29.com/en-us/fashion", "feeds": ["https://www.refinery29.com/en-us/fashion/rss.xml", "https://www.refinery29.com/rss.xml"] },
+
+    { "id": "hodinkee", "name": "Hodinkee", "topic": "watches", "home": "https://www.hodinkee.com", "feeds": ["https://www.hodinkee.com/articles/rss.xml"] },
+    { "id": "fratello", "name": "Fratello", "topic": "watches", "home": "https://www.fratellowatches.com", "feeds": ["https://www.fratellowatches.com/feed/"] },
+    { "id": "monochrome", "name": "Monochrome", "topic": "watches", "home": "https://monochrome-watches.com", "feeds": ["https://monochrome-watches.com/feed/"] },
+    { "id": "wornandwound", "name": "Worn & Wound", "topic": "watches", "home": "https://wornandwound.com", "feeds": ["https://wornandwound.com/feed/"] },
+    { "id": "timeandtide", "name": "Time+Tide", "topic": "watches", "home": "https://timeandtidewatches.com", "feeds": ["https://timeandtidewatches.com/feed/"] },
+    { "id": "ablogtowatch", "name": "aBlogtoWatch", "topic": "watches", "home": "https://www.ablogtowatch.com", "feeds": ["https://www.ablogtowatch.com/feed/"] },
+    { "id": "watchtime", "name": "WatchTime", "topic": "watches", "home": "https://www.watchtime.com", "feeds": ["https://www.watchtime.com/feed/"] },
+
+    { "id": "verge", "name": "The Verge", "topic": "tech", "home": "https://www.theverge.com", "feeds": ["https://www.theverge.com/rss/index.xml"] },
+    { "id": "ars", "name": "Ars Technica", "topic": "tech", "home": "https://arstechnica.com", "feeds": ["https://feeds.arstechnica.com/arstechnica/index"] },
+    { "id": "techcrunch", "name": "TechCrunch", "topic": "tech", "home": "https://techcrunch.com", "feeds": ["https://techcrunch.com/feed/"] },
+    { "id": "wired", "name": "Wired", "topic": "tech", "home": "https://www.wired.com", "feeds": ["https://www.wired.com/feed/rss"] },
+    { "id": "engadget", "name": "Engadget", "topic": "tech", "home": "https://www.engadget.com", "feeds": ["https://www.engadget.com/rss.xml"] },
+    { "id": "9to5mac", "name": "9to5Mac", "topic": "tech", "home": "https://9to5mac.com", "feeds": ["https://9to5mac.com/feed/"] },
+    { "id": "techreview", "name": "MIT Technology Review", "topic": "tech", "home": "https://www.technologyreview.com", "feeds": ["https://www.technologyreview.com/feed/"] },
+
+    { "id": "hn", "name": "Hacker News", "topic": "hn", "home": "https://news.ycombinator.com", "kind": "hn", "count": 30 },
+
+    { "id": "jalopnik", "name": "Jalopnik", "topic": "cars", "home": "https://www.jalopnik.com", "feeds": ["https://www.jalopnik.com/rss", "https://jalopnik.com/rss"] },
+    { "id": "motor1", "name": "Motor1", "topic": "cars", "home": "https://www.motor1.com", "feeds": ["https://www.motor1.com/rss/news/all/"] },
+    { "id": "caranddriver", "name": "Car and Driver", "topic": "cars", "home": "https://www.caranddriver.com", "feeds": ["https://www.caranddriver.com/rss/all.xml/"] },
+    { "id": "roadandtrack", "name": "Road & Track", "topic": "cars", "home": "https://www.roadandtrack.com", "feeds": ["https://www.roadandtrack.com/rss/all.xml/"] },
+    { "id": "thedrive", "name": "The Drive", "topic": "cars", "home": "https://www.thedrive.com", "feeds": ["https://www.thedrive.com/feed", "https://www.thedrive.com/feeds/all"] },
+    { "id": "autoblog", "name": "Autoblog", "topic": "cars", "home": "https://www.autoblog.com", "feeds": ["https://www.autoblog.com/rss.xml", "https://www.autoblog.com/feed"] },
+    { "id": "electrek", "name": "Electrek", "topic": "cars", "home": "https://electrek.co", "feeds": ["https://electrek.co/feed/"] },
+    { "id": "hagerty", "name": "Hagerty", "topic": "cars", "home": "https://www.hagerty.com/media/", "feeds": ["https://www.hagerty.com/media/feed/"] },
+
+    { "id": "quanta", "name": "Quanta", "topic": "science", "home": "https://www.quantamagazine.org", "feeds": ["https://www.quantamagazine.org/feed/"] },
+    { "id": "sciencenews", "name": "Science News", "topic": "science", "home": "https://www.sciencenews.org", "feeds": ["https://www.sciencenews.org/feed"] },
+    { "id": "newscientist", "name": "New Scientist", "topic": "science", "home": "https://www.newscientist.com", "feeds": ["https://www.newscientist.com/feed/home/"] },
+    { "id": "physorg", "name": "Phys.org", "topic": "science", "home": "https://phys.org", "feeds": ["https://phys.org/rss-feed/"] },
+    { "id": "nasa", "name": "NASA", "topic": "science", "home": "https://www.nasa.gov/news/", "feeds": ["https://www.nasa.gov/news-release/feed/", "https://www.nasa.gov/feed/"] },
+    { "id": "sciam", "name": "Scientific American", "topic": "science", "home": "https://www.scientificamerican.com", "feeds": ["https://www.scientificamerican.com/platform/syndication/rss/", "http://rss.sciam.com/ScientificAmerican-Global"] },
+    { "id": "spacecom", "name": "Space.com", "topic": "science", "home": "https://www.space.com", "feeds": ["https://www.space.com/feeds/all"] }
+  ]
+}

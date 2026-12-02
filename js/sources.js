@@ -660,7 +660,7 @@
     pool.fetching[id] = true;
     try {
       let items = await prov.fetchBatch();
-      items = (items || []).filter(it => it && (it.load || it.gen || it.live || it.video || (it.urls && it.urls.some(Boolean))) && (id === 'personal' || (!pool.history.has(it.key) && !pool.queuedKeys.has(it.key))));
+      items = (items || []).filter(it => it && (it.load || it.gen || it.live || it.video || it.dom || it.paint || (it.urls && it.urls.some(Boolean))) && (id === 'personal' || (!pool.history.has(it.key) && !pool.queuedKeys.has(it.key))));
       if (id !== 'personal') items.forEach(it => pool.queuedKeys.add(it.key));
       (pool.queues[id] = pool.queues[id] || []).push(...(id === 'personal' ? items : U.shuffle(items)));
       pool.fails[id] = 0;

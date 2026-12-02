@@ -3,6 +3,8 @@ on:
   push:
     branches: [main]
   workflow_dispatch: {}
+  schedule:
+    - cron: '13,43 * * * *'   # fresh headlines every half hour
 permissions:
   contents: read
   pages: write
@@ -18,8 +20,17 @@ jobs:
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      - name: Build the Headlines page
+        run: python3 scripts/build_headlines_page.py
+      - name: Gather the headlines
+        timeout-minutes: 8
+        run: python3 scripts/build_headlines.py --prev https://osodoso1.github.io/gallery-approach/headlines/data/feed.json
       - name: Collect the site files
-        run: mkdir _site && cp -r index.html css js assets manifest.webmanifest sw.js _site/
+        run: |
+          mkdir _site && cp -r index.html css js assets manifest.webmanifest sw.js _site/
+          mkdir -p _site/headlines/data
+          cp -r headlines/index.html headlines/theme.css headlines/manifest.webmanifest headlines/js headlines/icons _site/headlines/
+          if [ -f headlines/data/feed.json ]; then cp headlines/data/feed.json _site/headlines/data/; fi
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

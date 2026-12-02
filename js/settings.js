@@ -69,7 +69,7 @@
 
   function slideshow(m) {
     m.append(h('h2', null, 'Slideshow'), h('p', { class: 'lead' }, 'Art is the main event. Everything else stays small and translucent.'),
-      row('New picture every', 'Also in the control bar (the ⏱ button)', seg('slideSeconds', [[30, '30s'], [60, '1m'], [120, '2m'], [300, '5m'], [600, '10m'], [900, '15m'], [1800, '30m'], [3600, '1h']], () => { SS.show.schedule(); SS.ui.timerLabel(); })),
+      row('New picture every', 'Also in the control bar (the ⏱ button)', seg('slideSeconds', (SS.theme.timers || [30, 60, 120, 300, 600, 900, 1800, 3600]).map(v => [v, v < 60 ? v + 's' : v < 3600 ? v / 60 + 'm' : v / 3600 + 'h']), () => { SS.show.schedule(); SS.ui.timerLabel(); })),
       row('Hide everything but the art after', 'Tap the art any time to hide everything (clock too), and tap again to bring it back. On its own, the weather, chips, caption and flight tab also fade after a while; the clock stays (hide it with the clock button). Each new picture shows its caption for a few seconds.', seg('calm', [[10, '10s'], [20, '20s'], [60, '1m'], [300, '5m'], [0, 'Never']])),
       row('Genres', `${SS.genres.filter(g => SS.pool.genreOn(g)).length} of ${SS.genres.length} in the mix: ${SS.genres.filter(g => SS.pool.genreOn(g)).map(g => g.name).join(', ')}. Also the ▦ button in the control bar, or press G.`, h('button', { class: 'btn', onclick: () => { ST.section = 'sources'; render(); } }, 'Choose genres')),
       row('Shuffle', 'Plays one genre at a time, picked at random: a few posters, then some science, then paintings… Every ticked genre gets an equal turn. Press X to shuffle now.', toggle('shuffle', on => { if (!on) SS.pool.run = null; SS.ui.genreLabel(); })),

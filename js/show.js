@@ -31,7 +31,7 @@
     const st = C.stage();
     if (sl.canvas.width === st.pw && sl.canvas.height === st.ph) return;
     if (sl.live) { sl.live.resize(st); sl.st = st; return; }
-    if (!sl.loaded || (!sl.loaded.img && !sl.loaded.gen && !sl.loaded.dom)) return;
+    if (!sl.loaded || (!sl.loaded.img && !sl.loaded.gen && !sl.loaded.dom && !sl.loaded.paint)) return;
     const r = C.render(sl.item, sl.loaded, st);
     sl.canvas = r.canvas; sl.mode = r.mode; sl.st = st;
   }

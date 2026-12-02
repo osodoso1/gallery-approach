@@ -96,7 +96,7 @@
       lab.textContent = SS.settings.fxLabel && fx ? '↻ ' + SS.fx.label(fx.id, fx.variant) : '';
     });
     // Shuffle moved on to a new genre: say which, briefly.
-    SS.on('slide', ({ item }) => { if (item && item.runStart && SS.genreById[item.runStart]) U.toast(h('span', { class: 'toast-shuf' }, U.icon('shuffle'), 'Shuffle · ' + SS.genreById[item.runStart].name), 2600); if (UI.genres.isOpen) UI.genres.refresh(); });
+    SS.on('slide', ({ item }) => { if (item && item.runStart && SS.genreById[item.runStart]) U.toast(h('span', { class: 'toast-shuf' }, U.icon('shuffle'), (SS.theme.runWord || 'Shuffle') + ' · ' + SS.genreById[item.runStart].name), 2600); if (UI.genres.isOpen) UI.genres.refresh(); });
   }
 
   /* ── Caption ── */
@@ -116,8 +116,14 @@
     if (UI.info.isOpen) UI.info.open(item);
     if (mode === 'off' || !item) { el.classList.remove('on'); el.innerHTML = ''; return; }
     const p = item.src === 'personal' ? SS.providers.personal : SS.providers[item.src] || {};
-    el.className = mode === 'minimal' ? 'minimal' : '';
     el.innerHTML = '';
+    if (item.capPill) {   // the slide already shows its own headline: just a small button for the details
+      el.className = 'pill';
+      el.append(h('div', { class: 'cap-src' }, h('span', { class: 'cap-dot', style: { '--c': p.color || '#fff' } }), h('span', { class: 'cap-name' }, item.capPill), h('span', { class: 'cap-open' }, 'ⓘ')));
+      requestAnimationFrame(() => requestAnimationFrame(() => { el.classList.add('on'); peek(); }));
+      return;
+    }
+    el.className = mode === 'minimal' ? 'minimal' : '';
     const meta = [item.creator, item.date].filter(Boolean).map(String).filter((v, i, a) => a.indexOf(v) === i).join(' · ');
     el.append(
       h('div', { class: 'cap-src' }, h('span', { class: 'cap-dot', style: { '--c': p.color || '#fff' } }), h('span', { class: 'cap-name' }, p.name || item.src), item.license ? h('span', { class: 'cap-lic' }, '· ' + U.truncate(item.license, 48)) : ''),
@@ -148,7 +154,7 @@
     card.append(
       h('button', { class: 'fc-x', 'aria-label': 'Close', onclick: e => { e.stopPropagation(); info.close(); } }, U.icon('x')), thumb,
       h('div', { class: 'fc-body' },
-        h('div', { class: 'cap-src' }, h('span', { class: 'cap-dot', style: { '--c': p.color || '#fff' } }), 'About this picture'),
+        h('div', { class: 'cap-src' }, h('span', { class: 'cap-dot', style: { '--c': p.color || '#fff' } }), item.about || 'About this picture'),
         h('div', { class: 'ic-title' }, U.text(item.title) || 'Untitled'),
         (() => {   // the story behind it: a landmark's from Wikipedia, a creature's from its field guide entry
           const lore = item.lore || (item.lm && SS.landmarks && SS.landmarks.lore(item.lm));
@@ -162,16 +168,18 @@
         item.kind === 'motion' ? h('p', { class: 'ic-note' }, 'A video, playing muted on a loop. It stays up to 2 minutes.') : '',
         living ? h('p', { class: 'ic-note' }, 'Living art: an animation this app draws live, right now, so every run plays out differently. The idea and its creator are credited below.') : '',
         (() => { const acts = [].concat(...UI.actions.map(f => f(item) || [])); return acts.length ? h('div', { class: 'ic-acts' }, ...acts.map(a => h('button', { class: 'btn small' + (a.ghost ? ' ghost' : ''), onclick: e => { e.stopPropagation(); a.fn(e); } }, a.label))) : ''; })(),
-        row('Source', p.name || item.src),
-        row('Genre', SS.genreById[SS.pool.genreOfItem(item)] ? SS.genreById[SS.pool.genreOfItem(item)].name : ''),
-        !mine && !gen ? row('By', U.text(item.creator)) : '',
-        row(mine ? 'Taken' : 'Date', mine ? (item.taken ? U.fmt.date(item.taken) : '') : U.text(item.date)),
-        row('Medium', !mine ? U.text(item.detail) : ''),
-        row('Credit line', U.text(item.credit)),
-        row('Licence', U.text(item.license)),
-        mine ? row('Stored', item.where) : '', mine ? row('Album', item.album) : '', mine ? row('File', item.file) : '',
-        gen ? row('Style', item.gen && item.gen.style) : '', gen ? row('Seed', item.gen && String(item.gen.seed)) : '',
-        shown ? row('Image file', `${hostName(shown.url) || 'this server'} · ${shown.w}×${shown.h}`) : '',
+        item.rows ? item.rows.map(r => row(r[0], U.text(r[1]))) : [   // an edition's item can list its own details
+          row('Source', p.name || item.src),
+          row('Genre', SS.genreById[SS.pool.genreOfItem(item)] ? SS.genreById[SS.pool.genreOfItem(item)].name : ''),
+          !mine && !gen ? row('By', U.text(item.creator)) : '',
+          row(mine ? 'Taken' : 'Date', mine ? (item.taken ? U.fmt.date(item.taken) : '') : U.text(item.date)),
+          row('Medium', !mine ? U.text(item.detail) : ''),
+          row('Credit line', U.text(item.credit)),
+          row('Licence', U.text(item.license)),
+          mine ? row('Stored', item.where) : '', mine ? row('Album', item.album) : '', mine ? row('File', item.file) : '',
+          gen ? row('Style', item.gen && item.gen.style) : '', gen ? row('Seed', item.gen && String(item.gen.seed)) : '',
+          shown ? row('Image file', `${hostName(shown.url) || 'this server'} · ${shown.w}×${shown.h}`) : '',
+        ],
         h('div', { class: 'ic-links' },
           item.link ? link(item.link, living ? 'About the original idea ↗' : `Open the original at ${p.name || 'the source'} ↗`) : '',
           p.home ? link(p.home, `About ${p.name}'s open collection ↗`) : '')));
@@ -192,7 +200,7 @@
   UI.timerLabel = () => { const el = U.$('#hudTimer'); if (el) el.textContent = fmtSec(SS.settings.slideSeconds); };
   timer.open = function () {
     const pop = U.$('#timerPop'); pop.innerHTML = '';
-    const opts = [30, 60, 120, 300, 600, 900, 1800, 3600];
+    const opts = SS.theme.timers || [30, 60, 120, 300, 600, 900, 1800, 3600];   // an edition can offer its own
     const left = SS.show.nextAt ? Math.max(0, Math.round((SS.show.nextAt - Date.now()) / 1000)) : null;
     pop.append(h('div', { class: 'tp-h' }, 'New picture every'),
       h('div', { class: 'tp-grid' }, opts.map(v => h('button', { class: SS.settings.slideSeconds === v ? 'on' : '', onclick: () => { SS.setSetting('slideSeconds', v); UI.timerLabel(); SS.show.schedule(); timer.open(); } }, fmtSec(v).replace('m', ' min').replace('h', ' hr').replace('s', ' sec')))),

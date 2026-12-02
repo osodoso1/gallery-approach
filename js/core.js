@@ -331,7 +331,7 @@
     events: U.store.get('events', []),
     updatedAt: U.store.get('stateAt', 0),
   };
-  if (!SS.state.board) SS.state.board = [
+  if (!SS.state.board) SS.state.board = THEME.board ? THEME.board.map(t => ({ id: U.uid(), ...t })) : [   // an edition can start with its own to-dos (or none)
     { id: U.uid(), text: 'Add a few favorite photos', col: 'todo' },
     { id: U.uid(), text: 'Pick a home for the screensaver (Pi? iPad?)', col: 'todo' },
     { id: U.uid(), text: 'Watch an arrival pass over Foster City', col: 'doing' },
