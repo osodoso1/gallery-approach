@@ -160,7 +160,7 @@
       y0 = bandY + bandH - H * 0.018;
       shadow = true;
       sz = { head: W * 0.074, teaser: W * 0.037, meta: W * 0.031, kick: W * 0.03 }; maxW = W - padX * 2; headMax = 5;
-    } else if (img && ar < 1.25) {
+    } else if (img && (ar < 1.25 || img.naturalWidth < W * 0.6)) {   // (a small picture isn't stretched across the whole screen either)
       // a tall or square picture on a wide screen: picture on the right, words on the left
       blurBack(g, img, W, H, 0.7);
       const bw = Math.round(Math.min(W * 0.52, H * ar * 1.05)), bx = W - bw;

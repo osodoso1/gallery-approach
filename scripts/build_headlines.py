@@ -122,7 +122,7 @@ def norm_img(u, base=''):
     if re.search(r'\.gif(\?|$)', u, re.I):
         return ''
     u = re.sub(r'^http://', 'https://', u)
-    if '/wp-content/uploads/' in u:   # WordPress thumbnails: ask for the full-size file
+    if '/uploads/' in u:   # WordPress thumbnails: ask for the full-size file
         u = re.sub(r'-\d{2,4}x\d{2,4}(?=\.(?:jpe?g|png|webp)(?:\?|$))', '', u, flags=re.I)
     # Big picture services: ask for about 1800px (some send 9000px originals, too heavy for a phone)
     if '/photos/' in u and '/master/pass/' in u:                  # Condé Nast (Vogue, GQ, Wired…)
@@ -131,7 +131,7 @@ def norm_img(u, base=''):
     if p.netloc == 'hips.hearstapps.com':                         # Hearst (Esquire, Bazaar, ELLE, Car and Driver, Road & Track…)
         q = [(k, v) for k, v in urllib.parse.parse_qsl(p.query, keep_blank_values=True) if k != 'resize'] + [('resize', '1800:*')]
         return urllib.parse.urlunsplit((p.scheme, p.netloc, p.path, urllib.parse.urlencode(q, safe=',:*'), ''))
-    if '/wp-content/uploads/' in p.path and p.query and not re.search(r'(^|&)(w|width|resize|fit)=', p.query):   # WordPress image service
+    if '/uploads/' in p.path and p.query and not re.search(r'(^|&)(w|width|resize|fit)=', p.query):   # WordPress image service
         p = p._replace(query=p.query + '&w=1800')
         u = urllib.parse.urlunsplit(p)
     if p.query:
@@ -270,6 +270,48 @@ def parse_feed(data, base):
     return out
 
 
+# ── picture sizes (read from the first bytes of the file) ─
+def image_size(b):
+    try:
+        if b[:8] == b'\x89PNG\r\n\x1a\n':
+            return int.from_bytes(b[16:20], 'big'), int.from_bytes(b[20:24], 'big')
+        if b[:4] == b'RIFF' and b[8:12] == b'WEBP':
+            kind = b[12:16]
+            if kind == b'VP8 ':
+                return int.from_bytes(b[26:28], 'little') & 0x3fff, int.from_bytes(b[28:30], 'little') & 0x3fff
+            if kind == b'VP8L':
+                v = int.from_bytes(b[21:25], 'little'); return (v & 0x3fff) + 1, ((v >> 14) & 0x3fff) + 1
+            if kind == b'VP8X':
+                return int.from_bytes(b[24:27], 'little') + 1, int.from_bytes(b[27:30], 'little') + 1
+        if b[4:8] == b'ftyp' and b'ispe' in b[:4096]:          # AVIF / HEIF
+            i = b.index(b'ispe')
+            return int.from_bytes(b[i + 8:i + 12], 'big'), int.from_bytes(b[i + 12:i + 16], 'big')
+        if b[:2] == b'\xff\xd8':
+            i = 2
+            while i + 9 < len(b):
+                if b[i] != 0xFF:
+                    i += 1; continue
+                m = b[i + 1]
+                if m in (0xD8, 0x01) or 0xD0 <= m <= 0xD7:
+                    i += 2; continue
+                ln = int.from_bytes(b[i + 2:i + 4], 'big')
+                if 0xC0 <= m <= 0xCF and m not in (0xC4, 0xC8, 0xCC):
+                    return int.from_bytes(b[i + 7:i + 9], 'big'), int.from_bytes(b[i + 5:i + 7], 'big')
+                i += 2 + ln
+    except Exception:
+        pass
+    return None
+
+
+def probe(url):
+    try:
+        req = urllib.request.Request(url, headers={'User-Agent': UA, 'Range': 'bytes=0-98303', 'Accept': 'image/avif,image/webp,image/*,*/*;q=0.8'})
+        with urllib.request.urlopen(req, timeout=8) as r:
+            return image_size(r.read(98304))
+    except Exception:
+        return None
+
+
 # ── share images (og:image) ───────────────────────────────
 META = re.compile(r'<meta\b[^>]*>', re.I)
 ATTR = re.compile(r'([\w:-]+)\s*=\s*("([^"]*)"|\'([^\']*)\'|([^\s>]+))')
@@ -360,7 +402,7 @@ def main():
     srcs = [s for s in cfg['sources'] if not a.only or s['id'] in a.only.split(',')]
     prev = load_prev(a.prev)
     prev_items = prev.get('items', [])
-    prev_img = {it['url']: it.get('img', '') for it in prev_items if 'img' in it}       # '' = looked before and found none
+    prev_og = {it['url']: it.get('img', '') for it in prev_items if it.get('og')}       # share picture looked up before ('' = none found)
 
     def run(src):
         t = time.time()
@@ -402,13 +444,26 @@ def main():
     items = uniq
 
     # share images for stories without a good picture (remembered from the last build when we've looked before)
+    prev_w = {it['img']: it.get('iw', 0) for it in prev_items if it.get('img')}
+    unknown = [it for it in items if it.get('img') and not it.get('small') and not prev_w.get(it['img'])]
+    with cf.ThreadPoolExecutor(16) as ex:
+        for it, wh in zip(unknown[:300], ex.map(lambda x: probe(x['img']), unknown[:300])):
+            if wh:
+                it['iw'] = wh[0]
+                if wh[0] < 1000:
+                    it['small'] = True       # a thumbnail: try the article's own share picture
+    for it in items:
+        if it.get('img') and 'iw' not in it and prev_w.get(it['img']):
+            it['iw'] = prev_w[it['img']]
     need = []
     for it in items:
         if it.get('img') and not it.get('small'):
             continue
-        if it['url'] in prev_img:
-            if prev_img[it['url']]:
-                it['img'] = norm_img(prev_img[it['url']]) or prev_img[it['url']]; it['small'] = False
+        if it['url'] in prev_og:
+            it['og'] = 1
+            if prev_og[it['url']]:
+                it['img'] = norm_img(prev_og[it['url']]) or prev_og[it['url']]; it['small'] = False
+                it['iw'] = prev_w.get(prev_og[it['url']], 0)
             elif not it.get('img'):
                 it['img'] = ''
             continue
@@ -418,8 +473,11 @@ def main():
     with cf.ThreadPoolExecutor(16) as ex:
         for it, og in zip(need[:OG_CAP], ex.map(lambda x: og_image(x['url']), need[:OG_CAP])):
             looked += 1
-            if og:
-                it['img'] = og; it['small'] = False
+            it['og'] = 1
+            if og and og != it.get('img'):
+                wh = probe(og)
+                if not it.get('img') or not it.get('iw') or (wh and wh[0] > it['iw']):
+                    it['img'] = og; it['small'] = False; it['iw'] = wh[0] if wh else 0
             elif not it.get('img'):
                 it['img'] = ''
 
@@ -428,6 +486,10 @@ def main():
         o = {'id': sid(it['url']), 'src': it['src'], 'title': it['title'][:300], 'url': it['url'], 'ts': it['ts']}
         if 'img' in it:
             o['img'] = it['img']
+        if it.get('iw'):
+            o['iw'] = it['iw']
+        if it.get('og'):
+            o['og'] = 1
         if it.get('teaser'):
             o['teaser'] = it['teaser']
         if it.get('author'):
