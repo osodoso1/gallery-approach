@@ -124,7 +124,16 @@ def norm_img(u, base=''):
     u = re.sub(r'^http://', 'https://', u)
     if '/wp-content/uploads/' in u:   # WordPress thumbnails: ask for the full-size file
         u = re.sub(r'-\d{2,4}x\d{2,4}(?=\.(?:jpe?g|png|webp)(?:\?|$))', '', u, flags=re.I)
+    # Big picture services: ask for about 1800px (some send 9000px originals, too heavy for a phone)
+    if '/photos/' in u and '/master/pass/' in u:                  # Condé Nast (Vogue, GQ, Wired…)
+        u = u.replace('/master/pass/', '/master/w_1800,c_limit/')
     p = urllib.parse.urlsplit(u)
+    if p.netloc == 'hips.hearstapps.com':                         # Hearst (Esquire, Bazaar, ELLE, Car and Driver, Road & Track…)
+        q = [(k, v) for k, v in urllib.parse.parse_qsl(p.query, keep_blank_values=True) if k != 'resize'] + [('resize', '1800:*')]
+        return urllib.parse.urlunsplit((p.scheme, p.netloc, p.path, urllib.parse.urlencode(q, safe=',:*'), ''))
+    if '/wp-content/uploads/' in p.path and p.query and not re.search(r'(^|&)(w|width|resize|fit)=', p.query):   # WordPress image service
+        p = p._replace(query=p.query + '&w=1800')
+        u = urllib.parse.urlunsplit(p)
     if p.query:
         qs = []
         for k, v in urllib.parse.parse_qsl(p.query, keep_blank_values=True):
@@ -399,7 +408,7 @@ def main():
             continue
         if it['url'] in prev_img:
             if prev_img[it['url']]:
-                it['img'] = prev_img[it['url']]; it['small'] = False
+                it['img'] = norm_img(prev_img[it['url']]) or prev_img[it['url']]; it['small'] = False
             elif not it.get('img'):
                 it['img'] = ''
             continue
