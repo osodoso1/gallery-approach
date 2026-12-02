@@ -54,7 +54,7 @@
     { "id": "caranddriver", "name": "Car and Driver", "topic": "cars", "home": "https://www.caranddriver.com", "feeds": ["https://www.caranddriver.com/rss/all.xml/"] },
     { "id": "roadandtrack", "name": "Road & Track", "topic": "cars", "home": "https://www.roadandtrack.com", "feeds": ["https://www.roadandtrack.com/rss/all.xml/"] },
     { "id": "thedrive", "name": "The Drive", "topic": "cars", "home": "https://www.thedrive.com", "feeds": ["https://www.thedrive.com/feed", "https://www.thedrive.com/feeds/all"] },
-    { "id": "autocar", "name": "Autocar", "topic": "cars", "home": "https://www.autocar.co.uk", "feeds": ["https://www.autocar.co.uk/rss", "https://www.autocar.co.uk/car-news/rss"] },
+    { "id": "carscoops", "name": "Carscoops", "topic": "cars", "home": "https://www.carscoops.com", "feeds": ["https://www.carscoops.com/feed/"] },
     { "id": "electrek", "name": "Electrek", "topic": "cars", "home": "https://electrek.co", "feeds": ["https://electrek.co/feed/"] },
     { "id": "hagerty", "name": "Hagerty", "topic": "cars", "home": "https://www.hagerty.com/media/", "feeds": ["https://www.hagerty.com/media/feed/"] },
 
