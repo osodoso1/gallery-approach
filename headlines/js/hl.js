@@ -156,8 +156,9 @@
       // magazine page: clock on a blurred wash at the top, the picture edge to edge, the headline below
       blurBack(g, img, W, H, 0.66);
       const bandY = Math.round(H * 0.17), bandH = Math.round(U.clamp(W / ar * 1.08, H * 0.3, H * 0.46));
-      band(g, img, 0, bandY, W, bandH, { t: 0.12, b: 0.2 });
-      y0 = bandY + bandH - H * 0.03;
+      band(g, img, 0, bandY, W, bandH, { t: 0.12, b: 0.3 });
+      y0 = bandY + bandH - H * 0.018;
+      shadow = true;
       sz = { head: W * 0.074, teaser: W * 0.037, meta: W * 0.031, kick: W * 0.03 }; maxW = W - padX * 2; headMax = 5;
     } else if (img && ar < 1.25) {
       // a tall or square picture on a wide screen: picture on the right, words on the left
@@ -187,7 +188,7 @@
 
     // the words
     const hn = s.hn;
-    const meta = hn ? `${hn.points} points · ${hn.comments} comments · ${hn.host} · ${HL.ago(s.ts)}` : [HL.ago(s.ts), s.author ? 'by ' + s.author : ''].filter(Boolean).join(' · ');
+    const meta = hn ? `${hn.points} points · ${hn.comments} comments · ${hn.host} · ${HL.ago(s.ts)}` : [HL.ago(s.ts), s.author && s.author !== src.name ? 'by ' + s.author : ''].filter(Boolean).join(' · ');
     const teaserText = hn ? '' : (s.teaser || '');
     const head = fit(g, s.title, fHead, sz.head, maxW, teaserText ? headMax : headMax + 1);
     g.font = fSans(400, sz.teaser);
